@@ -11,7 +11,7 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", error = FALSE)
 micromamba <- Sys.which("micromamba")
 if (!nzchar(micromamba)) {
-  stop("Building this vignette requires micromamba and the r-omnideconv environment with omnideconv and Bisque installed.")
+  stop("Building this vignette requires micromamba and the r-omnideconv environment with omnideconv and MuSiC installed.")
 }
 # Share temporary input/output files between the two R processes.
 build_dir <- tempfile("spacedeconv-external-")
@@ -19,19 +19,23 @@ dir.create(build_dir)
 knitr::opts_knit$set(root.dir = build_dir)
 ```
 
-This vignette shows how to import cell-type estimates obtained with external
-deconvolution tools into spacedeconv for spatial visualization and downstream
-analysis. As an example, we use omnideconv to run Bisque on spatial
-transcriptomics data, import the resulting estimates into a SpatialExperiment,
-and visualize and cluster spots based on their estimated cell-type composition.
+This vignette shows how to import externally generated cell-type estimates into
+spacedeconv. As an example, we run MuSiC through omnideconv, import the estimated
+fractions into a SpatialExperiment, and use them to visualize and cluster
+spatial spots.
 
 # Install omnideconv
 
-Install **omnideconv in a Conda environment named `r-omnideconv`**, following the
-[omnideconv installation instructions](https://omnideconv.org/omnideconv/#installation).
-Choose the minimal installation and install the dependencies for **Bisque**,
-which is the only deconvolution method used here. Keep spacedeconv in its own
-`spacedeconv-env` environment.
+To reproduce the MuSiC example in this vignette, follow the
+[minimal installation instructions for omnideconv](https://omnideconv.org/omnideconv/#installation)
+in a Conda environment named `r-omnideconv`. In that environment, install the
+MuSiC version used by omnideconv:
+
+```{r install_music, eval=FALSE}
+pak::pkg_install("omnideconv/MuSiC")
+```
+
+Run the spacedeconv steps in your `spacedeconv-env` environment.
 
 The code below can be run interactively in two separate R sessions: one in
 `r-omnideconv` and one in `spacedeconv-env`, both using the same working directory.
@@ -43,17 +47,18 @@ spacedeconv. For your own analysis, use your spatial transcriptomics data and
 an appropriate annotated single-cell reference instead. Run the following in
 an R session in `spacedeconv-env`:
 
-```{r save_inputs}
+```{r load_packages, results="hide", message=FALSE, warning=FALSE}
 library(spacedeconv)
 library(SingleCellExperiment)
+```
 
+```{r save_inputs}
 data("spatial_data_3")
 data("single_cell_data_1")
 data("single_cell_data_2")
 data("single_cell_data_3")
 
 spe <- spacedeconv::preprocess(spatial_data_3)
-# Bisque requires reference cells from at least two donors (three or more recommended).
 sce <- cbind(single_cell_data_1, single_cell_data_2, single_cell_data_3)
 sce <- spacedeconv::preprocess(sce)
 
@@ -62,12 +67,10 @@ saveRDS(SummarizedExperiment::assay(spe, "counts"), "spatial_counts.rds")
 saveRDS(sce, "single_cell_reference.rds")
 ```
 
-Keep these files in the working directory used by both sessions. The supplied
-single-cell datasets come from three different donors in the same breast cancer
-study. They contain the `celltype_major` annotation and the donor identifier
-`orig.ident`. Preprocessing retains raw counts, as required for Bisque.
-For your own data, use an appropriate reference with at least two donors
-(three or more recommended) and substitute the annotation and donor columns.
+Keep these files in the working directory used by both sessions. The reference
+combines cells from three donors in the same breast cancer study. We pass
+their cell-type annotations (`celltype_major`) and donor IDs (`orig.ident`) to
+MuSiC. For your own data, substitute the corresponding reference columns.
 
 # Run omnideconv on spatial data
 
@@ -79,7 +82,7 @@ R
 ```
 
 Each spatial spot is supplied as one sample: rows are genes and columns are
-spots. For [Bisque](https://omnideconv.org/omnideconv/reference/deconvolute_bisque.html), use raw
+spots. For [MuSiC](https://omnideconv.org/omnideconv/reference/deconvolute_music.html), use raw
 counts for both the spatial data and the annotated single-cell reference.
 Gene identifiers and organism must agree between the two datasets.
 
@@ -99,10 +102,10 @@ fractions <- omnideconv::deconvolute(
   cell_type_column_name = "celltype_major",
   batch_ids = reference$orig.ident,
   assay_name = "counts",
-  method = "bisque"
+  method = "music"
 )
 
-saveRDS(fractions, "bisque_results.rds")
+saveRDS(fractions, "music_results.rds")
 ```
 
 ```{r run_omnideconv, include=FALSE}
@@ -117,7 +120,7 @@ status <- withr::with_envvar(
     c("run", "-n", "r-omnideconv", "Rscript", shQuote(script)),
     stdout = log_file, stderr = log_file)
 )
-if (status != 0L || !file.exists("bisque_results.rds")) {
+if (status != 0L || !file.exists("music_results.rds")) {
   details <- paste(tail(readLines(log_file, warn = FALSE), 30), collapse = "\n")
   stop("The omnideconv step failed. Check the r-omnideconv environment.\n", details)
 }
@@ -143,19 +146,19 @@ Load the original `SpatialExperiment` and import the results:
 library(spacedeconv)
 
 spe <- readRDS("spatial_data.rds")
-fractions <- readRDS("bisque_results.rds")
+fractions <- readRDS("music_results.rds")
 
 spe <- import_deconvolution_results(
   spe,
   results = fractions,
-  result_name = "bisque"
+  result_name = "music"
 )
 
-available_results(spe, method = "bisque")
+available_results(spe, method = "music")
 ```
 
 The importer aligns rows by spot ID and stores columns such as
-`bisque_T.cells` in `colData(spe)`. Results must cover all spots in `spe`;
+`music_T.cells` in `colData(spe)`. Results must cover all spots in `spe`;
 values must be finite and non-negative. Values are not normalized, and existing
 columns are not overwritten. Expression data, coordinates, and images are preserved.
 
@@ -164,20 +167,20 @@ columns are not overwritten. Expression data, coordinates, and images are preser
 Use the same result name to plot the imported cell-type estimates or cluster
 spots by their estimated composition:
 
-```{r downstream, fig.width=10, fig.height=8, out.width="100%", fig.alt="Spatial cell-type fractions and clusters derived from imported Bisque results."}
-plot_spatial(spe, result = "bisque", density = FALSE,
+```{r downstream, fig.width=10, fig.height=8, out.width="100%", fig.alt="Spatial cell-type fractions and clusters derived from imported MuSiC results."}
+plot_spatial(spe, result = "music", density = FALSE,
              title_size = 10, font_size = 8, legend_size = 12)
 
 spe <- spacedeconv::cluster(
   spe,
-  spmethod = "bisque",
+  spmethod = "music",
   method = "hclust",
   dist_method = "euclidean",
   nclusters = 3
 )
 
-plot_spatial(spe, result = "cluster_bisque_nclusters_3", density = FALSE)
-get_cluster_features(spe, clusterid = "cluster_bisque_nclusters_3", topn = 3)
+plot_spatial(spe, result = "cluster_music_nclusters_3", density = FALSE)
+get_cluster_features(spe, clusterid = "cluster_music_nclusters_3", topn = 3)
 ```
 
 For datasets with a different sample ID, pass that ID to `plot_spatial()` via
