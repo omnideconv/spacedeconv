@@ -11,7 +11,7 @@ set_cibersort_binary(path)
 }
 \description{
 Stores the path to the \code{CIBERSORT.R} script in the spacedeconv configuration and
-forwards it to \code{immunedeconv::set_cibersort_binary()} so CIBERSORT-based methods
+forwards it to \href{https://omnideconv.org/immunedeconv/reference/set_cibersort_binary.html}{\code{immunedeconv::set_cibersort_binary()}} so CIBERSORT-based methods
 can run from this R session.
 }
 \details{

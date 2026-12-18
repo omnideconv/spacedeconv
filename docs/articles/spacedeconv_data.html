@@ -126,7 +126,7 @@ with the parameter <code>batch_id_col</code>.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># some methods require batch_id information as well</span></span>
-<span><span class="va">sigature</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_model.html">build_model</a></span><span class="op">(</span><span class="va">single_cell_data_1</span>,</span>
+<span><span class="va">signature</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_model.html">build_model</a></span><span class="op">(</span><span class="va">single_cell_data_1</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"cell2location"</span>,</span>
 <span>  cell_type_col <span class="op">=</span> <span class="st">"celltype_major"</span>,</span>
 <span>  batch_id_col <span class="op">=</span> <span class="st">"orig.ident"</span></span>
@@ -140,8 +140,7 @@ SpatialExperiment format. For 10XVisium slides the data can be loaded
 easily by providing the path to the directory create by <a href="https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/what-is-space-ranger" class="external-link">SpaceRanger</a>.
 More information about data loading and manual object construction can
 be found in the SpatialExperiment <a href="https://bioconductor.org/packages/release/bioc/vignettes/SpatialExperiment/inst/doc/SpatialExperiment.html" class="external-link">Vignette</a>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">spe</span> <span class="op">&lt;-</span> <span class="fu">SpatialExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SpatialExperiment/man/read10xVisium.html" class="external-link">read10xVisium</a></span><span class="op">(</span><span class="va">path_to_directory</span><span class="op">)</span></span></code></pre></div>
+<pre><code>spe &lt;- SpatialExperiment::<a href="https://github.com/bioc/SpatialExperiment/blob/devel/man/read10xVisium.Rd" class="external-link">read10xVisium</a>(path_to_directory)</code></pre>
 </div>
 <div class="section level2">
 <h2 id="normalization">Normalization<a class="anchor" aria-label="anchor" href="#normalization"></a>

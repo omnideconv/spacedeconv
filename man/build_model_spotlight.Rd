@@ -15,7 +15,7 @@ build_model_spotlight(
 )
 }
 \arguments{
-\item{...}{Additional training parameters passed to \code{SPOTlight::trainNMF()}.}
+\item{...}{Additional training parameters passed to \href{https://github.com/bioc/SPOTlight/blob/devel/man/trainNMF.Rd}{\code{SPOTlight::trainNMF()}}.}
 
 \item{single_cell_obj}{\code{SingleCellExperiment}.}
 
