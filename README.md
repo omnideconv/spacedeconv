@@ -28,7 +28,7 @@ Download the environment file and the R installer, create the Conda environment,
 ```bash
 wget https://raw.githubusercontent.com/omnideconv/spacedeconv/main/tools/{environment.yml,install.R}
 micromamba env create -f environment.yml --channel-priority flexible
-micromamba run -n spacedeconv-env Rscript install.R
+micromamba run -n spacedeconv-env --env CONDA_DEFAULT_CHANNELS=https://conda.anaconda.org/conda-forge Rscript install.R
 ```
 
 The installer adds the remaining R packages and installs _spacedeconv_ from the repository's `main` branch.
