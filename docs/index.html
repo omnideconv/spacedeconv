@@ -92,7 +92,7 @@
 <p>Download the environment file and the R installer, create the Conda environment, and run the installer in that environment.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/omnideconv/spacedeconv/main/tools/<span class="dt">{environment.yml</span><span class="op">,</span><span class="dt">install.R}</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="ex">micromamba</span> env create <span class="at">-f</span> environment.yml <span class="at">--channel-priority</span> flexible</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="ex">micromamba</span> run <span class="at">-n</span> spacedeconv-env <span class="at">--env</span> CONDA_DEFAULT_CHANNELS=https://conda.anaconda.org/conda-forge Rscript install.R</span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="ex">micromamba</span> run <span class="at">-n</span> spacedeconv-env Rscript install.R</span></code></pre></div>
 <p>The installer adds the remaining R packages and installs <em>spacedeconv</em> from the repository’s <code>main</code> branch.</p>
 </div>
 </div>

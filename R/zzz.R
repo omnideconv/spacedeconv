@@ -14,7 +14,13 @@ NULL
     cli::cli_alert("Setting python version in miniconda to be 3.10")
     Sys.setenv(RETICULATE_MINICONDA_PYTHON_VERSION = "3.10")
     cli::cli_alert("Installing miniconda..")
-    reticulate::install_miniconda()
+    withr::with_envvar(
+      c(CONDA_DEFAULT_CHANNELS = Sys.getenv(
+        "CONDA_DEFAULT_CHANNELS",
+        unset = "https://conda.anaconda.org/conda-forge"
+      )),
+      reticulate::install_miniconda()
+    )
     cli::cli_alert("Miniconda installation complete")
   }
 
