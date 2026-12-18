@@ -11,7 +11,7 @@ set_cibersort_mat(path)
 }
 \description{
 Stores the path to the \code{LM22.txt} signature matrix in the spacedeconv configuration
-and forwards it to \href{https://omnideconv.org/immunedeconv/reference/set_cibersort_mat.html}{\code{immunedeconv::set_cibersort_mat()}} so CIBERSORT-based methods
+and forwards it to \href{https://omnideconv.org/immunedeconv/reference/set_cibersort_mat.html}{immunedeconv::set_cibersort_mat()} so CIBERSORT-based methods
 can access the signature from this R session.
 }
 \details{
