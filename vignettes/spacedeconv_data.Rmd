@@ -56,7 +56,7 @@ signature <- build_model(single_cell_data_1,
 # Spatial Data
 Spatially resolved data needs to be available in the SpatialExperiment format. For 10XVisium slides the data can be loaded easily by providing the path to the directory create by [SpaceRanger](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/what-is-space-ranger). More information about data loading and manual object construction can be found in the SpatialExperiment [Vignette](https://bioconductor.org/packages/release/bioc/vignettes/SpatialExperiment/inst/doc/SpatialExperiment.html).
 
-<pre><code>spe &lt;- SpatialExperiment::<a href="https://github.com/bioc/SpatialExperiment/blob/devel/man/read10xVisium.Rd">read10xVisium</a>(path_to_directory)</code></pre>
+[`spe <- SpatialExperiment::read10xVisium(path_to_directory)`](https://github.com/bioc/SpatialExperiment/blob/devel/man/read10xVisium.Rd)
 
 # Normalization
 SpaceDeconv offers an additional function for convenient normalization of SpatialExperiments. The normalization is saved in a new assay, so make sure the correct data is used during deconvolution by providing the desired assay with the parameters `assay_sc` and `assay_sp`. As normalization method `cpm` and `logcpm` are available. 
