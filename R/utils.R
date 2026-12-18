@@ -1,7 +1,7 @@
 #' Register the Path to the CIBERSORT Script
 #'
 #' Stores the path to the `CIBERSORT.R` script in the spacedeconv configuration and
-#' forwards it to `immunedeconv::set_cibersort_binary()` so CIBERSORT-based methods
+#' forwards it to [immunedeconv::set_cibersort_binary()](https://omnideconv.org/immunedeconv/reference/set_cibersort_binary.html) so CIBERSORT-based methods
 #' can run from this R session.
 #'
 #' CIBERSORT is only freely available to academic users. A license and script can
@@ -18,7 +18,7 @@ set_cibersort_binary <- function(path) {
 #' Register the Path to the CIBERSORT Signature Matrix
 #'
 #' Stores the path to the `LM22.txt` signature matrix in the spacedeconv configuration
-#' and forwards it to `immunedeconv::set_cibersort_mat()` so CIBERSORT-based methods
+#' and forwards it to [immunedeconv::set_cibersort_mat()](https://omnideconv.org/immunedeconv/reference/set_cibersort_mat.html) so CIBERSORT-based methods
 #' can access the signature from this R session.
 #'
 #' CIBERSORT is only freely available to academic users. A license and matrix can

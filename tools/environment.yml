@@ -15,6 +15,7 @@ dependencies:
   - r-essentials
   - python = 3.10
   - compilers
+  - libopenblas # required by limSolve
   - r-devtools
 
   # conda-forge R packages

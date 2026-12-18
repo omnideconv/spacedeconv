@@ -12,7 +12,7 @@
 #' `cluster` and numeric `mean.AUC` weights in (0, 1]. Cluster labels must match
 #' `cell_type_col`. Each cell type needs a marker present in both expression
 #' objects. Gene/cluster pairs must be unique. `NULL` raises an error.
-#' @param ... Additional training parameters passed to `SPOTlight::trainNMF()`.
+#' @param ... Additional training parameters passed to [SPOTlight::trainNMF()](https://github.com/bioc/SPOTlight/blob/devel/man/trainNMF.Rd).
 build_model_spotlight <- function(single_cell_obj, cell_type_col = "cell_ontology_class", spatial_obj, assay_sc = "counts", assay_sp = "counts", markers = NULL, ...) {
   if (is.null(single_cell_obj)) {
     stop("Parameter 'single_cell_obj' is null or missing, but is required")
