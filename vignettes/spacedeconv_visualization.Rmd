@@ -39,7 +39,7 @@ deconv <- spacedeconv::deconvolute(
 
 1. `plot_spatial()` generates a Hex Plot of a SpatialExperiment containing deconvolution results. 
 2. `plot_gene()` plot spatial gene expression.
-3. `plot_umi_count()` Plots the number of sequenced reads per spot.
+3. `plot_umi_count()` plots the total UMI count per spot.
 4. `plot_most_abundant()` Render a plot containing the most abundant cell-type for each spot.
 5. `plot_comparison()` Plot comparison of two cell-type fractions.
 
@@ -82,7 +82,7 @@ spacedeconv::plot_most_abundant(deconv,
 ```
 
 ##  5. `plot_comparison()`
-Use this function to plot the ratio of deconvolution results from two cell-types.
+This function plots the natural log ratio of two cell-type estimates for each spot: `log((x + 1) / (y + 1))`, where `x` and `y` correspond to `cell_type_1` and `cell_type_2`.
 
 ```{r plotComparison, fig.width=7, fig.height=7, message=FALSE, warning=FALSE}
 spacedeconv::plot_comparison(deconv,
@@ -122,7 +122,7 @@ spacedeconv::plot_umi_count(deconv, transform_scale = "sqrt", density = FALSE, t
 
 ### Smooth
 
-With this parameter the expression values can be smoothed to simplify pattern recognition. The smoother utilizes a linear kernel which size is calculated by multiplying the spot distance with the smoothing factor. It has to be mentioned that this operation changes the deconvolution result in the final plots by appling the kernel, so they should be interpreted as a helpful visualization option and not a deconvolution result.  
+With this parameter the expression values can be smoothed to simplify pattern recognition. Each spot is displayed as the unweighted mean of the values within a radius equal to the spot distance multiplied by the smoothing factor.
 
 * `smooth=T` enable smoothing 
 * `smoothing_factor` choose kernel size (factor of spot distance)

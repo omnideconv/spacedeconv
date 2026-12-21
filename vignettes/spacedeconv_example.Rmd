@@ -73,7 +73,7 @@ knitr::kable(round(signature[1:10, ], 4))
 
 
 # Deconvolution
-To deconvolute the Visium slide we use the signature we just calculated. Depending on the selected deconvolution tool further parameters need to be passed, in this case `cell_type_col` and `batch_id_col` as well as the scRNA-seq reference dataset. 
+To deconvolute the Visium slide we use the signature we just calculated. For spatialDWLS, we also pass the scRNA-seq reference and its cell-type annotation column (`cell_type_col`).
 ```{r deconvolution, eval=TRUE, message=FALSE, warning=FALSE}
 deconv <- spacedeconv::deconvolute(
   spatial_obj = spatial_data_3,
@@ -87,7 +87,7 @@ deconv <- spacedeconv::deconvolute(
 
 # Visualization 
 
-The deconvolution results are stored in the spatial object to simplify visualizations. spacedeconv offers 6 visualization functions with different scopes, further explained in the visualization [vignette](spacedeconv_visualization.html).
+The deconvolution results are stored in the spatial object to simplify visualizations. spacedeconv offers visualization functions with different scopes, further explained in the visualization [vignette](spacedeconv_visualization.html).
 
 We can see the available deconvolution results by using `available_results(deconv)` or by accessing the objects `colData`: 
 

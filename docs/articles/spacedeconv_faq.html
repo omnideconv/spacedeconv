@@ -76,10 +76,10 @@
 
     
     
-<div class="section level4">
-<h4 id="my-spatialexperiment-contains-ensembl-ids--can-i-still-perform-deconvolution">My SpatialExperiment contains ENSEMBL IDs. Can i still perform
+<div class="section level3">
+<h3 id="my-spatialexperiment-contains-ensembl-ids--can-i-still-perform-deconvolution">My SpatialExperiment contains ENSEMBL IDs. Can i still perform
 deconvolution?<a class="anchor" aria-label="anchor" href="#my-spatialexperiment-contains-ensembl-ids--can-i-still-perform-deconvolution"></a>
-</h4>
+</h3>
 <p>It is possible to perform second-generation deconvolution algorithms
 when annotated scRNA-seq data containing ENSEMBL IDs is available. All
 first-gen deconvolution tools require HGNC symbols. You may also check
@@ -89,45 +89,43 @@ following code:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">spe</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">rowData</span><span class="op">(</span><span class="va">spe</span><span class="op">)</span><span class="op">$</span><span class="va">symbol</span></span></code></pre></div>
 </div>
-<div class="section level4">
-<h4 id="how-can-i-see-which-deconvolution-results-are-available-in-my-object">How can i see which deconvolution results are available in my
+<div class="section level3">
+<h3 id="how-can-i-see-which-deconvolution-results-are-available-in-my-object">How can i see which deconvolution results are available in my
 object?<a class="anchor" aria-label="anchor" href="#how-can-i-see-which-deconvolution-results-are-available-in-my-object"></a>
-</h4>
+</h3>
 <p>You can use <code>available_results(object)</code> or access
 <code>names(colData(object))</code> to see which deconvolution results
 are available.</p>
 </div>
-<div class="section level4">
-<h4 id="the-spacedeconv-plots-contain-a-lot-of-white-spots">The spacedeconv plots contain a lot of white spots<a class="anchor" aria-label="anchor" href="#the-spacedeconv-plots-contain-a-lot-of-white-spots"></a>
-</h4>
+<div class="section level3">
+<h3 id="the-spacedeconv-plots-contain-a-lot-of-white-spots">The spacedeconv plots contain a lot of white spots<a class="anchor" aria-label="anchor" href="#the-spacedeconv-plots-contain-a-lot-of-white-spots"></a>
+</h3>
 <p>When reading raw spatial data the SpatialExperiment contains
 expression information for all spots, even if they are not located over
 tissue. Remove those spots with the following code</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">spe</span> <span class="op">&lt;-</span> <span class="va">spe</span><span class="op">[</span>, <span class="fu">colData</span><span class="op">(</span><span class="va">spe</span><span class="op">)</span><span class="op">$</span><span class="va">in_tissue</span> <span class="op">==</span> <span class="cn">TRUE</span><span class="op">]</span></span></code></pre></div>
 </div>
-<div class="section level4">
-<h4 id="the-visium-slide-and-the-spatial-data-are-not-rotated-in-the-same-direction">The Visium Slide and the spatial data are not rotated in the same
+<div class="section level3">
+<h3 id="the-visium-slide-and-the-spatial-data-are-not-rotated-in-the-same-direction">The Visium Slide and the spatial data are not rotated in the same
 direction<a class="anchor" aria-label="anchor" href="#the-visium-slide-and-the-spatial-data-are-not-rotated-in-the-same-direction"></a>
-</h4>
+</h3>
 <p>The SpatialExperiment wrapper includes function to rotate/mirror the
 image. More information can be found in the Visualization Vignette or
 the SpatialExperiment Documentation.</p>
 </div>
-<div class="section level4">
-<h4 id="the-hexagons-in-my-plots-are-rotated-and-dont-give-an-even-appearance">The hexagons in my plots are rotated and don’t give an even
+<div class="section level3">
+<h3 id="the-hexagons-in-my-plots-are-rotated-and-dont-give-an-even-appearance">The hexagons in my plots are rotated and don’t give an even
 appearance<a class="anchor" aria-label="anchor" href="#the-hexagons-in-my-plots-are-rotated-and-dont-give-an-even-appearance"></a>
-</h4>
+</h3>
 <p>Your Visium slide might be aligned incorrectly. Try rotating the
 image or use <code>offset_rotation=TRUE</code> as a parameter in the
 plotting function.</p>
 </div>
-<div class="section level4">
-<h4 id="which-deconvolution-tools-are-available">Which deconvolution tools are available?<a class="anchor" aria-label="anchor" href="#which-deconvolution-tools-are-available"></a>
-</h4>
-<p>This list includes the methods name and the internally used tokens.
-More detailed descriptions of each method can be found at the end of
-this vignette.</p>
+<div class="section level3">
+<h3 id="which-deconvolution-tools-are-available">Which deconvolution tools are available?<a class="anchor" aria-label="anchor" href="#which-deconvolution-tools-are-available"></a>
+</h3>
+<p>This list shows the method names and their corresponding tokens.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">spacedeconv</span><span class="fu">::</span><span class="va"><a href="../reference/deconvolution_methods.html">deconvolution_methods</a></span></span></code></pre></div>
 <pre><code><span><span class="co">## → Setting up spacedeconv environment..</span></span></code></pre>
@@ -144,10 +142,6 @@ this vignette.</p>
 <span><span class="co">##       "estimate"   "mmcp_counter"      "seqimmucc"            "dcq" </span></span>
 <span><span class="co">##             BASE </span></span>
 <span><span class="co">##           "base"</span></span></code></pre>
-</div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
-</h2>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

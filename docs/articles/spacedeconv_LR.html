@@ -180,8 +180,9 @@ default table, which is a filtered selection of the intercell network,
 as provided by Omnipath (the user can either leave the resource argument
 empty or input “Consensus” to use the default resource). In the case of
 a user-defined L-R table, this should contain the following columns:
-source_symbol column containing the ligands or ligand complexes and the
-target_symbol column with the receptors or receptor complexes.</p>
+<code>source_genesymbol</code> column containing the ligands or ligand
+complexes and the <code>target_genesymbol</code> column with the
+receptors or receptor complexes.</p>
 <p>Complexes: The function can also handle L or R complexes. In this
 case, the members of the complex are split and their expressions are
 extracted separately. If one of the members of either the Ligand- or the
@@ -194,13 +195,13 @@ or input “min”) or the product of the expression of the Ligand and the
 Receptor for each pair (input “product”)</p>
 <p>Organisms: The function can also handle mouse data. The user can
 input a user-defined reference table with L–R mouse pairs. The user can
-convert human to mouse L-R pairs with the convert_mouse_to_human
-function of spacedeconv. The user-defined table should have the same
-format as that mentioned above. Otherwise the default human reference
-table is converted internally to mouse data and used to calculate the
-L-R scores. To use the default mouse table input “mouse” in the organism
-argument and either leave the resource parameter empty or input
-“Consensus”</p>
+convert human to mouse L-R pairs with the
+<code>convert_human_to_mouse</code> function of spacedeconv. The
+user-defined table should have the same format as that mentioned above.
+Otherwise the default human reference table is converted internally to
+mouse data and used to calculate the L-R scores. To use the default
+mouse table input “mouse” in the organism argument and either leave the
+resource parameter empty or input “Consensus”</p>
 <p>After the calculation the scores for each L-R pair are stored in the
 ColData of the spe object and are marked with a “lr”.</p>
 <p>The example Data used here, is a human breast cancer slide and we
