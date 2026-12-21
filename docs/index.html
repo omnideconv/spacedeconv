@@ -142,21 +142,12 @@
 <span><span class="co"># data("spatial_data_2")</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"spatial_data_3"</span><span class="op">)</span></span>
 <span><span class="co"># data("spatial_data_4")</span></span></code></pre></div>
-<p>Alternatively, load data from a repository such as GitHub or Zenodo. Spatial data should be provided as a <code>SpatialExperiment</code> and single-cell reference data as a <code>SingleCellExperiment</code>. The example below downloads the same <code>spatial_data_3</code> and <code>single_cell_data_3</code> objects from GitHub. For more information on importing single-cell reference data, see the <a href="https://omnideconv.org/spacedeconv/articles/spacedeconv_import_data.html" class="external-link">AnnData/Seurat import vignette</a>.</p>
+<p>Alternatively, download the spatial data for Visium breast cancer sample <code>CID44971</code> directly from <a href="https://doi.org/10.5281/zenodo.4739739" class="external-link">Wu et al. on Zenodo</a> using the two archives <code>raw_count_matrices.tar.gz</code> and <code>spatial.tar.gz</code>. Extract both archives and copy the folders <code>CID44971_raw_feature_bc_matrix</code> and <code>CID44971_spatial</code> to <code>outs/raw_feature_bc_matrix/</code> and <code>outs/spatial/</code>, respectively. From the directory containing <code>outs/</code>, run:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span></span>
-<span>  <span class="st">"https://raw.githubusercontent.com/omnideconv/spacedeconv/main/data/spatial_data_3.RData"</span>,</span>
-<span>  destfile <span class="op">=</span> <span class="st">"spatial_data_3.RData"</span>,</span>
-<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/load.html" class="external-link">load</a></span><span class="op">(</span><span class="st">"spatial_data_3.RData"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span></span>
-<span>  <span class="st">"https://raw.githubusercontent.com/omnideconv/spacedeconv/main/data/single_cell_data_3.RData"</span>,</span>
-<span>  destfile <span class="op">=</span> <span class="st">"single_cell_data_3.RData"</span>,</span>
-<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/load.html" class="external-link">load</a></span><span class="op">(</span><span class="st">"single_cell_data_3.RData"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">spatial_data_3</span> <span class="op">&lt;-</span> <span class="fu">SpatialExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SpatialExperiment/man/read10xVisium.html" class="external-link">read10xVisium</a></span><span class="op">(</span><span class="st">"outs"</span>, type <span class="op">=</span> <span class="st">"sparse"</span>, data <span class="op">=</span> <span class="st">"raw"</span><span class="op">)</span> <span class="co"># Read Visium data</span></span>
+<span><span class="va">spatial_data_3</span> <span class="op">&lt;-</span> <span class="va">spatial_data_3</span><span class="op">[</span>, <span class="va">spatial_data_3</span><span class="op">$</span><span class="va">in_tissue</span><span class="op">]</span> <span class="co"># Keep tissue spots</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">spatial_data_3</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">SummarizedExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData</a></span><span class="op">(</span><span class="va">spatial_data_3</span><span class="op">)</span><span class="op">$</span><span class="va">symbol</span> <span class="co"># Use gene symbols as row names</span></span></code></pre></div>
+<p>This keeps the 1,322 tissue spots and uses gene symbols to match the built-in <code>single_cell_data_3</code> reference. For other reference formats, see the <a href="https://omnideconv.org/spacedeconv/articles/spacedeconv_import_data.html" class="external-link">AnnData/Seurat import vignette</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="id_2-preprocessing">2. Preprocessing<a class="anchor" aria-label="anchor" href="#id_2-preprocessing"></a>
