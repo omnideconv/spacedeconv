@@ -76,23 +76,15 @@ data("spatial_data_3")
 # data("spatial_data_4")
 ```
 
-Alternatively, load data from a repository such as GitHub or Zenodo. Spatial data should be provided as a `SpatialExperiment` and single-cell reference data as a `SingleCellExperiment`. The example below downloads the same `spatial_data_3` and `single_cell_data_3` objects from GitHub. For more information on importing single-cell reference data, see the [AnnData/Seurat import vignette](https://omnideconv.org/spacedeconv/articles/spacedeconv_import_data.html).
+Alternatively, download the spatial data for Visium breast cancer sample `CID44971` directly from [Wu et al. on Zenodo](https://doi.org/10.5281/zenodo.4739739) using the two archives `raw_count_matrices.tar.gz` and `spatial.tar.gz`. Extract both archives and copy the folders `CID44971_raw_feature_bc_matrix` and `CID44971_spatial` to `outs/raw_feature_bc_matrix/` and `outs/spatial/`, respectively. From the directory containing `outs/`, run:
 
 ```r
-download.file(
-  "https://raw.githubusercontent.com/omnideconv/spacedeconv/main/data/spatial_data_3.RData",
-  destfile = "spatial_data_3.RData",
-  mode = "wb"
-)
-load("spatial_data_3.RData")
-
-download.file(
-  "https://raw.githubusercontent.com/omnideconv/spacedeconv/main/data/single_cell_data_3.RData",
-  destfile = "single_cell_data_3.RData",
-  mode = "wb"
-)
-load("single_cell_data_3.RData")
+spatial_data_3 <- SpatialExperiment::read10xVisium("outs", type = "sparse", data = "raw") # Read Visium data
+spatial_data_3 <- spatial_data_3[, spatial_data_3$in_tissue] # Keep tissue spots
+rownames(spatial_data_3) <- SummarizedExperiment::rowData(spatial_data_3)$symbol # Use gene symbols as row names
 ```
+
+This keeps the 1,322 tissue spots and uses gene symbols to match the built-in `single_cell_data_3` reference. For other reference formats, see the [AnnData/Seurat import vignette](https://omnideconv.org/spacedeconv/articles/spacedeconv_import_data.html).
 
 ### 2. Preprocessing
 
