@@ -120,8 +120,8 @@ SpatialExperiment containing deconvolution results.</li>
 <li>
 <code><a href="../reference/plot_gene.html">plot_gene()</a></code> plot spatial gene expression.</li>
 <li>
-<code><a href="../reference/plot_umi_count.html">plot_umi_count()</a></code> Plots the number of sequenced reads
-per spot.</li>
+<code><a href="../reference/plot_umi_count.html">plot_umi_count()</a></code> plots the total UMI count per
+spot.</li>
 <li>
 <code><a href="../reference/plot_most_abundant.html">plot_most_abundant()</a></code> Render a plot containing the most
 abundant cell-type for each spot.</li>
@@ -189,8 +189,10 @@ plot</li>
 <div class="section level3">
 <h3 id="plot_comparison">5. <code>plot_comparison()</code><a class="anchor" aria-label="anchor" href="#plot_comparison"></a>
 </h3>
-<p>Use this function to plot the ratio of deconvolution results from two
-cell-types.</p>
+<p>This function plots the natural log ratio of two cell-type estimates
+for each spot: <code>log((x + 1) / (y + 1))</code>, where <code>x</code>
+and <code>y</code> correspond to <code>cell_type_1</code> and
+<code>cell_type_2</code>.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">spacedeconv</span><span class="fu">::</span><span class="fu"><a href="../reference/plot_comparison.html">plot_comparison</a></span><span class="op">(</span><span class="va">deconv</span>,</span>
 <span>  cell_type_1 <span class="op">=</span> <span class="st">"spatialdwls_Cancer.Epithelial"</span>, <span class="co"># red</span></span>
@@ -248,12 +250,9 @@ deconvolution results anymore and should be handled with caution.</p>
 <h4 id="smooth">Smooth<a class="anchor" aria-label="anchor" href="#smooth"></a>
 </h4>
 <p>With this parameter the expression values can be smoothed to simplify
-pattern recognition. The smoother utilizes a linear kernel which size is
-calculated by multiplying the spot distance with the smoothing factor.
-It has to be mentioned that this operation changes the deconvolution
-result in the final plots by appling the kernel, so they should be
-interpreted as a helpful visualization option and not a deconvolution
-result.</p>
+pattern recognition. Each spot is displayed as the unweighted mean of
+the values within a radius equal to the spot distance multiplied by the
+smoothing factor.</p>
 <ul>
 <li>
 <code>smooth=T</code> enable smoothing</li>
@@ -321,10 +320,10 @@ functions.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## ── spacedeconv ─────────────────────────────────────────────────────────────────</span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> testing parameter</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> parameter OK <span style="color: #B2B2B2;">[9ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> parameter OK <span style="color: #B2B2B2;">[10ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 <pre><code><span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Aggregating cell types</span></span></code></pre>
-<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Aggregated cell types <span style="color: #B2B2B2;">[14ms]</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #00BB00;">✔</span> Aggregated cell types <span style="color: #B2B2B2;">[11ms]</span></span></span></code></pre>
 <pre><code><span><span class="co">## </span></span></code></pre>
 </div>
 </div>
