@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-`spacedeconv` offers a variety of workflow helper functions that streamline the overall analysis process. In the following we will give an overview over the available functions. 
+This vignette demonstrates ten workflow utilities in `spacedeconv`.
 
 1. `preprocess`
 2. `normalize`
@@ -27,7 +27,7 @@ library(spacedeconv)
 
 ## 1. `preprocess`
 
-The function can be used to preprocess single-cell or spatial datasets. The cuts of low and high UMI observations, removes noisy expression and performs additional checks to streamline the deconvolution analysis. The functions takes a SingleCellExperiment, AnnData or Seurat and returns a processed SingleCellExperiment. `min_umi` or `max_umi` parameters can be set to improve data quality. The assay can be selected with the `assay` parameter. Additionally Mitochondria Genes can be removed by setting `remove_mito=TRUE`.
+Use `preprocess()` to filter cells or spots by total UMI count in the selected assay and remove genes with zero counts across all remaining observations. Set `min_umi` for the lower threshold and, optionally, `max_umi` for an upper threshold. Set `remove_mito = TRUE` to remove genes whose names start with `MT-`. SpatialExperiment inputs retain their spatial data and class. The function also accepts SingleCellExperiment objects and converts AnnData and Seurat inputs to SingleCellExperiment.
 
 ```{r, collapse=TRUE}
 data("single_cell_data_3")
@@ -39,7 +39,7 @@ spe <- spacedeconv::preprocess(spatial_data_3, min_umi = 500, assay = "counts", 
 
 ## 2. `normalize`
 
-You can scale and normalize your single-cell or spatial data by calling the `normalize function`. The function takes a `method` parameter where `cpm`or `logcpm`can be selected. The normalized data is stored as an additional assay in the object. 
+Use `normalize()` to add a normalized assay to a single-cell or spatial object. The supported methods are `cpm`, `logcpm`, and `logpf`. The example adds a counts-per-million assay named `cpm`.
 
 ```{r, collapse=TRUE}
 sce <- spacedeconv::normalize(sce, method = "cpm", assay = "counts")
@@ -48,13 +48,16 @@ spe <- spacedeconv::normalize(spe, method = "cpm", assay = "counts")
 
 ## 3. `print_info`
 
-You can obtain additional info about your dataset by calling `print_info`. 
+Use `print_info()` to display a summary of the dataset.
 
 ```{r, collapse=TRUE}
 print_info(sce)
 ```
 ## 4. `available_results`
-```{r message=FALSE, warning=FALSE, include=FALSE}
+
+The following examples use SpatialDWLS results stored in `deconv`.
+
+```{r message=FALSE, warning=FALSE}
 signature <- spacedeconv::build_model(
   single_cell_obj = sce,
   cell_type_col = "celltype_major",
@@ -71,7 +74,7 @@ deconv <- spacedeconv::deconvolute(
 )
 ```
 
-You can check what deconvolution results and additional annotation is available in your data by calling `available_resutls`. You can set the `method` parameter to the name of a deconvolution tool to further filter the results if many quantifications where performed. 
+Use `available_results()` to list result and annotation columns in the spatial object. To select results from one method, pass its name to `method`, for example `method = "spatialdwls"`.
 
 ```{r}
 # "deconv" contains DWLS results
@@ -81,42 +84,44 @@ available_results(deconv)
 
 ## 5. `aggregate_results`
 
-You can aggregate fine-grained deconvolution results to a single value by providing a list of deconvolution result names to the `cell_types` parameter. You can additionally set a new `name` and you have the option to `remove` the original fine-grained columns and just keep the aggregation. 
+Use `aggregate_results()` to sum selected columns for each spot. Pass the column names to `cell_types` and the output column name to `name`. Set `remove = TRUE` to drop the input columns from the returned object.
 
 ```{r, collapse=TRUE}
-aggregate_results(deconv, cell_types = c("spatialdwls_Cancer.Epithelial", "spatialdwls_Normal.Epithelial"), name = "spatialdwls_Epithelial", remove = TRUE)
+deconv_aggregated <- aggregate_results(deconv, cell_types = c("spatialdwls_Cancer.Epithelial", "spatialdwls_Normal.Epithelial"), name = "spatialdwls_Epithelial", remove = TRUE)
 ```
 
 ## 6. `addCustomAnnotation`
 
-This function helps adding a custom annotation vector to a SpatialExperiment object. 
+Use `addCustomAnnotation()` to add one value per spot, in the same order as the columns of the SpatialExperiment. Here we label spots by their array row.
 
-```{r, eval=FALSE}
-# newAnnotation is a vector containing custom annotation for each spot
+```{r}
+new_annotation <- ifelse(spe$array_row %% 2 == 0, "even row", "odd row")
 spe <- addCustomAnnotation(spe, columnName = "ManualAnnotation", values = new_annotation)
 ```
 
 ## 7. `annotate_spots`
 
-This function is able to annotate spots with TRUE / FALSE if you want to classify a specific subgroup of spots. It takes a list of spots that should be classified as TRUE, setting all other spots to FALSE. 
+Use `annotate_spots()` to mark selected spots by their column names. The example marks the first five spots as `TRUE` and the remaining spots as `FALSE`.
 
-```{r, eval=FALSE}
-# spots is a list of spot names.
+```{r}
+spots <- head(colnames(spe), 5)
 spe <- annotate_spots(spe, spots, value_pos = TRUE, value_neg = FALSE, name = "customAnnotation")
 ```
 
 ## 8. `scale_cell_counts`
 
-Most deconvolution tools compute relative cell fractions for spots. If you have cell counts for each spot you can scale the relative values to absolute cell counts using this function. The input parameters are the column name that should be scaled `value` and a vector of absolute cell counts for each spot `cell_counts`. You can also set a new `resName`. 
+Use `scale_cell_counts()` to estimate the number of cells of a given type per spot. Both `value` and `cell_counts` specify columns in `colData(deconv)`: the estimated cell fraction and the total cell count per spot, respectively. Their product is stored in the column named by `resName`.
 
-```{r, eval=FALSE}
-# cell_counts_per_spot contains spot level absolute cell counts
-spe_absolute <- scale_cell_counts(spe, value = "spatialdwls_B.cells", cell_counts = cell_counts_per_spot, resName = "BCellsAbsolute")
+```{r}
+# For illustration, assume 10 cells per spot. For real data, supply measured counts in spot order.
+deconv$total_cells <- rep(10L, ncol(deconv))
+spe_absolute <- scale_cell_counts(deconv, value = "spatialdwls_B.cells",
+                                  cell_counts = "total_cells", resName = "BCellsAbsolute")
 ```
 
 ## 9. `subsetSCE`
 
-To improve resource requirements for deconvolution computation you can reduce your input scRNA-seq reference size by subsetting. The functions requires your input `sce` object, the column name containing the cell-type annotation `cell_type_col`. You can specify the subsetting scenario `scenario` as one of "mirror" or "even". The mirror scenario keeps the same cell-type proportions as in the input data but reduces the overall cell number. The even scenario selects the same number of cells for each cell-type. Specify the number of cells you want after subsetting using the `ncells` parameter. In case `notEnough`cells are available for a cell-type to match the required number according to the scenario you can set this parameter to "asis" to keep all remaining cells or "remove" the cell-type completely. 
+Use `subsetSCE()` to reduce the size of the single-cell reference. Set `cell_type_col` to the annotation column and `ncells` to the target sample size. The `mirror` scenario approximately preserves the original proportions, while `even` targets equal numbers per cell type. If too few cells of a type are available, `notEnough = "asis"` keeps them all and `"remove"` omits that type.
 
 ```{r, collapse=TRUE}
 subset <- subsetSCE(sce, cell_type_col = "celltype_major", scenario = "mirror", ncells = 500)
@@ -124,8 +129,9 @@ subset <- subsetSCE(sce, cell_type_col = "celltype_major", scenario = "mirror", 
 
 ## 10. `subsetSPE`
 
-When not working with the full Spatial data you can opt for using a subset of the spatial slide. This function take a `colRange` and `rowRange` vector containing the pixel coordinates of the fullres image to cut subsets of the provided spatial data. 
+Use `subsetSPE()` to select spots by their spatial coordinates. The inclusive bounds in `colRange` and `rowRange` apply to the first and second columns of `spatialCoords(spe)`, respectively. Here we keep spots in the lower half of the first coordinate range.
 
 ```{r, eval=TRUE}
-subset <- subsetSPE(spe, colRange = c(0, 1000), rowRange = c(0, 1000))
+x <- SpatialExperiment::spatialCoords(spe)[, 1]
+subset <- subsetSPE(spe, colRange = c(min(x), median(x)))
 ```
